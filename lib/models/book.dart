@@ -7,6 +7,8 @@ class Book {
   final int? pages;
   final int editionCount;
   final List<String> subjects;
+  final String? ebookAccess;
+  final List<String> ia;
 
   Book({
     required this.key,
@@ -17,6 +19,8 @@ class Book {
     this.pages,
     this.editionCount = 0,
     this.subjects = const [],
+    this.ebookAccess,
+    this.ia = const [],
   });
 
   factory Book.fromJson(Map<String, dynamic> json) {
@@ -30,8 +34,23 @@ class Book {
       editionCount: json['edition_count'] as int? ?? 0,
       subjects:
           (json['subject'] as List?)?.take(6).map((e) => '$e').toList() ?? [],
+      ebookAccess: json['ebook_access'] as String?,
+      ia: (json['ia'] as List?)?.map((e) => '$e').toList() ?? [],
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'key': key,
+    'title': title,
+    'author_name': authors,
+    'first_publish_year': firstPublishYear,
+    'cover_i': coverId,
+    'number_of_pages_median': pages,
+    'edition_count': editionCount,
+    'subject': subjects,
+    'ebook_access': ebookAccess,
+    'ia': ia,
+  };
 
   String get authorText =>
       authors.isEmpty ? 'Penulis tidak diketahui' : authors.join(', ');

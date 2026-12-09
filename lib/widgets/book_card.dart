@@ -40,12 +40,13 @@ class BookCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: double.infinity,
-              height: 220,
-              child: Hero(
-                tag: book.key,
-                child: BookCover(book: book, size: 'M'),
+            Expanded(
+              child: SizedBox(
+                width: double.infinity,
+                child: Hero(
+                  tag: book.key,
+                  child: BookCover(book: book, size: 'M'),
+                ),
               ),
             ),
             Padding(

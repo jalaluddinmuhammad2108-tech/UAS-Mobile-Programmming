@@ -9,10 +9,12 @@ class BookService {
   Future<List<Book>> fetchBooks({
     String query = 'subject:fiction',
     String sort = 'rating',
+    int page = 1,
   }) async {
     final uri = Uri.https(host, '/search.json', {
       'q': query,
       'limit': '30',
+      'page': '$page',
       'sort': sort,
       'fields':
           'key,title,author_name,first_publish_year,cover_i,number_of_pages_median,edition_count,subject',
