@@ -1,87 +1,111 @@
-# My Book – Aplikasi Eksplorasi Buku
+# My Book
 
-## 1. Nama Aplikasi
-**My Book**
+Aplikasi katalog buku berbasis Flutter yang mengambil data dari [Open Library API](https://openlibrary.org/developers/api). Dibuat untuk tugas UAS Pemrograman Mobile.
 
-## 2. Deskripsi Aplikasi
-My Book adalah aplikasi mobile berbasis Flutter yang digunakan untuk mencari, menjelajahi, dan melihat informasi buku. Aplikasi ini memanfaatkan Open Library API untuk mengambil data buku secara online dan menampilkannya dalam antarmuka yang sederhana dan mudah digunakan.
+## Fitur
 
-Aplikasi ini dikembangkan sebagai bagian dari tugas UTS mata kuliah Mobile Programming.
+### Beranda
+- Daftar buku dalam bentuk grid (sampul, judul, penulis)
+- Pencarian judul, penulis, atau topik (otomatis setelah berhenti mengetik)
+- 12 kategori buku
+- Pengurutan: rating tertinggi, terbaru, terlama, edisi terbanyak
+- Tombol "Muat lebih banyak" dan tarik untuk menyegarkan
+- Tampilan loading, gagal memuat, dan hasil kosong
 
-## 3. Fitur Utama
-- Menampilkan daftar buku dari Open Library API.
-- Menampilkan informasi dan detail buku.
-- Menampilkan sampul buku.
-- Mengelompokkan atau menelusuri buku berdasarkan kategori.
-- Mengambil data buku secara online melalui API.
-- Menampilkan status loading saat data sedang dimuat.
-- Menangani kesalahan ketika data gagal dimuat.
+### Detail Buku
+- Sampul, judul, penulis, tahun terbit, jumlah halaman, jumlah edisi
+- Subjek dan deskripsi
+- Tombol favorit (ikon hati)
+- Tombol **Baca Buku** untuk buku berstatus publik (dibuka di Internet Archive)
+- Penanda "Sedang dibaca" dan "Selesai dibaca"
 
-*Catatan: Sesuaikan daftar fitur dengan fitur yang benar-benar tersedia pada aplikasi.*
+### Favorit
+- Daftar buku favorit yang tersimpan di perangkat
+- Tekan lama untuk memilih beberapa buku, lalu hapus dengan dialog konfirmasi
 
-## 4. Teknologi dan Package yang Digunakan
-- **Flutter** — framework untuk membangun aplikasi mobile.
-- **Dart** — bahasa pemrograman yang digunakan.
-- **Open Library API** — sumber data informasi buku.
-- **http** — package untuk melakukan permintaan HTTP ke API.
-- **Material Design** — komponen antarmuka pengguna Flutter.
+### Riwayat
+- 20 buku terakhir yang dibuka, dengan gambar sampul kecil
+- Tekan lama untuk memilih beberapa buku, lalu hapus dengan dialog konfirmasi
 
-## 5. Persyaratan
-Sebelum menjalankan aplikasi, pastikan perangkat telah memiliki:
-- Flutter SDK.
-- Dart SDK (biasanya sudah termasuk dalam Flutter SDK).
-- Android Studio atau Visual Studio Code.
-- Android Emulator atau perangkat Android.
-- Koneksi internet.
+### Profil
+- Avatar, nama pengguna, email (opsional), bio, dan tombol Edit Profil
+- Statistik membaca: total buku, selesai dibaca, buku favorit, sedang dibaca
+- Mode gelap
 
-## 6. Langkah Menjalankan Aplikasi
+Semua data pengguna (favorit, riwayat, status baca, profil, tema) disimpan lokal dengan `shared_preferences`.
 
-### A. Clone Repository
-Jalankan perintah berikut di terminal:
+## Teknologi
 
-```bash
-git clone https://github.com/jalaluddinmuhammad2108-tech/UTS-Mobile-Programming-BookApp.git
+- Flutter (Dart SDK `>=3.0.0 <4.0.0`)
+- `http` untuk memanggil API
+- `shared_preferences` untuk penyimpanan lokal
+- `url_launcher` untuk membuka halaman baca buku
+
+## Struktur Proyek
+
+```
+lib/
+├── main.dart
+├── models/
+│   └── book.dart
+├── pages/
+│   ├── main_page.dart        # navigasi bawah
+│   ├── home_page.dart
+│   ├── detail_page.dart
+│   ├── favorite_page.dart
+│   ├── history_page.dart
+│   └── profile_page.dart
+├── services/
+│   ├── book_service.dart     # panggilan Open Library API
+│   ├── favorite_service.dart
+│   ├── history_service.dart
+│   ├── reading_service.dart
+│   └── theme_service.dart
+└── widgets/
+    ├── book_card.dart
+    └── selection_bar.dart
+test/
+└── widget_test.dart
 ```
 
-### B. Masuk ke Folder Project
+## Cara Menjalankan
 
-```bash
-cd UTS-Mobile-Programming-BookApp
-```
+1. Pasang [Flutter SDK](https://docs.flutter.dev/get-started/install) dan Android Studio.
+2. Ambil dependensi:
+   ```bash
+   flutter pub get
+   ```
+3. Jalankan di emulator atau HP yang tersambung:
+   ```bash
+   flutter run
+   ```
+4. Jalankan tes:
+   ```bash
+   flutter test
+   ```
 
-### C. Instalasi Dependency
+Aplikasi membutuhkan koneksi internet.
 
-```bash
-flutter pub get
-```
+## API yang Digunakan
 
-### D. Periksa Konfigurasi Flutter
+| Kegunaan | Endpoint |
+|---|---|
+| Pencarian dan daftar buku | `https://openlibrary.org/search.json` |
+| Deskripsi buku | `https://openlibrary.org{key}.json` |
+| Sampul buku | `https://covers.openlibrary.org/b/id/{id}-{M/L}.jpg` |
+| Membaca buku | `https://archive.org/details/{id}` |
 
-```bash
-flutter doctor
-```
+Tombol **Baca Buku** hanya tampil untuk buku dengan `ebook_access` bernilai `public`. Banyak buku tidak tersedia untuk dibaca gratis.
 
-Pastikan kebutuhan pengembangan Android telah terpenuhi.
+## Batasan
 
-### E. Jalankan Aplikasi
+- Tidak ada login; data tersimpan hanya di perangkat dan hilang jika aplikasi dihapus.
+- Avatar berupa emoji; foto dari galeri belum didukung.
+- Status "sedang dibaca" dan "selesai" ditandai manual, bukan dari halaman yang dibaca.
+- Membaca buku membuka browser, bukan pembaca di dalam aplikasi.
 
-Hubungkan perangkat Android atau jalankan emulator, kemudian ketik:
+## Pengembangan Selanjutnya
 
-```bash
-flutter run
-```
-
-## 7. Sumber API
-Data buku diperoleh dari Open Library:
-
-https://openlibrary.org/
-
-Dokumentasi API:
-
-https://openlibrary.org/developers/api
-
-## 8. Repository
-GitHub: https://github.com/jalaluddinmuhammad2108-tech/UTS-Mobile-Programming-BookApp
-
-## 9. Tujuan Pengembangan
-Aplikasi ini dibuat untuk menerapkan konsep pengembangan aplikasi mobile menggunakan Flutter, pengambilan data dari API, pengolahan data JSON, serta penyajian informasi buku melalui antarmuka pengguna.
+- Foto profil dari galeri
+- Pembaca buku di dalam aplikasi
+- Sinkronisasi data ke akun pengguna
