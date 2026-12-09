@@ -96,16 +96,3 @@ Aplikasi membutuhkan koneksi internet.
 | Membaca buku | `https://archive.org/details/{id}` |
 
 Tombol **Baca Buku** hanya tampil untuk buku dengan `ebook_access` bernilai `public`. Banyak buku tidak tersedia untuk dibaca gratis.
-
-## Batasan
-
-- Tidak ada login; data tersimpan hanya di perangkat dan hilang jika aplikasi dihapus.
-- Avatar berupa emoji; foto dari galeri belum didukung.
-- Status "sedang dibaca" dan "selesai" ditandai manual, bukan dari halaman yang dibaca.
-- Membaca buku membuka browser, bukan pembaca di dalam aplikasi.
-
-## Pengembangan Selanjutnya
-
-- Foto profil dari galeri
-- Pembaca buku di dalam aplikasi
-- Sinkronisasi data ke akun pengguna
